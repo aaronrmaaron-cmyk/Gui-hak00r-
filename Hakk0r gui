@@ -1,0 +1,199 @@
+-- 🔥 INTRO hak00r
+------------------------------------------------
+do
+    local TweenService = game:GetService("TweenService")
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "hak00rIntro"
+    gui.IgnoreGuiInset = true
+    gui.ResetOnSpawn = false
+    gui.Parent = game.CoreGui
+
+    local frame = Instance.new("Frame", gui)
+    frame.Size = UDim2.new(1,0,1,0)
+    frame.BackgroundColor3 = Color3.fromRGB(120,0,0)
+    frame.BackgroundTransparency = 0.1
+
+    local text = Instance.new("TextLabel", frame)
+    text.Size = UDim2.new(1,0,1,0)
+    text.BackgroundTransparency = 1
+    text.Text = "hak00r"
+    text.TextColor3 = Color3.fromRGB(255,50,50)
+    text.Font = Enum.Font.GothamBlack
+    text.TextScaled = true
+    text.TextTransparency = 1
+
+    TweenService:Create(text, TweenInfo.new(0.7), {TextTransparency=0}):Play()
+    task.wait(2)
+    gui:Destroy()
+end
+
+------------------------------------------------
+-- OrionLib
+------------------------------------------------
+local OrionLib = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/DozeIsOkLol/UILibarySource/refs/heads/main/Orion"
+))()
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Camera = workspace.CurrentCamera
+local LocalPlayer = Players.LocalPlayer
+
+------------------------------------------------
+-- WINDOW
+------------------------------------------------
+local Window = OrionLib:MakeWindow({
+    Name = "hak00r",
+    HidePremium = false,
+    SaveConfig = true,
+    ConfigFolder = "hak00r"
+})
+
+------------------------------------------------
+-- ⚡ ACTIONS
+------------------------------------------------
+local MainTab = Window:MakeTab({Name="⚡ Actions",Icon="rbxassetid://4483345998",PremiumOnly=false})
+MainTab:AddButton({Name="Test Serveur",Callback=function()
+    game:GetService("ReplicatedStorage"):WaitForChild("ActionEvent"):FireServer("Test")
+end})
+
+------------------------------------------------
+-- 👀 ESP
+------------------------------------------------
+local ESPTab=Window:MakeTab({Name="👀 ESP",Icon="rbxassetid://4483345998",PremiumOnly=false})
+local ESPEnabled=false
+local ESPObjects={}
+local function CreateESP(player)
+    if player==LocalPlayer then return end
+    local text=Drawing.new("Text")
+    text.Size=14;text.Color=Color3.fromRGB(255,0,0)
+    text.Center=true;text.Outline=true;text.Visible=false
+    ESPObjects[player]=text
+end
+for _,p in pairs(Players:GetPlayers()) do CreateESP(p) end
+Players.PlayerAdded:Connect(CreateESP)
+Players.PlayerRemoving:Connect(function(p) if ESPObjects[p] then ESPObjects[p]:Remove() ESPObjects[p]=nil end end)
+RunService.RenderStepped:Connect(function()
+    for p,text in pairs(ESPObjects) do
+        if ESPEnabled and p.Character and p.Character:FindFirstChild("HumanoidRootPart") and p.Character:FindFirstChild("Humanoid") and p.Character.Humanoid.Health>0 then
+            local pos,onScreen=Camera:WorldToViewportPoint(p.Character.HumanoidRootPart.Position)
+            if onScreen then text.Position=Vector2.new(pos.X,pos.Y) text.Text=p.Name text.Visible=true else text.Visible=false end
+        else text.Visible=false end
+    end
+end)
+ESPTab:AddToggle({Name="ESP Joueurs",Default=false,Callback=function(v) ESPEnabled=v end})
+
+------------------------------------------------
+-- 🎯 AIMBOT
+------------------------------------------------
+local AimbotTab=Window:MakeTab({Name="🎯 Aimbot",Icon="rbxassetid://4483345998",PremiumOnly=false})
+AimbotTab:AddButton({Name="Syrex Aimbot",Callback=function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Joshingtonn123/JoshScript/refs/heads/main/SyrexhubSniperOrDie"))()
+end})
+
+------------------------------------------------
+-- 🚪 BACKDOOR
+------------------------------------------------
+local BackdoorTab=Window:MakeTab({Name="🚪 Backdoor",Icon="rbxassetid://4483345998",PremiumOnly=false})
+BackdoorTab:AddButton({Name="TrowHack",Callback=function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Trowscript-backdoor-63356"))()
+end})
+
+-- BOUTON AJOUTÉ : hak00r serversid
+BackdoorTab:AddButton({
+    Name = "hak00r serversid",
+    Callback = function()
+        OrionLib:MakeNotification({
+            Name = "hak00r SS",
+            Content = "Chargement de hak00r serversid...",
+            Time = 4
+        })
+        
+        local success, errorMsg = pcall(function()
+            loadstring(game:HttpGet(
+                "https://raw.githubusercontent.com/aaronrmaaron-cmyk/hak00r-serversid/refs/heads/main/hak00rSS.lua",
+                true
+            ))()
+        end)
+        
+        if success then
+            OrionLib:MakeNotification({
+                Name = "Succès",
+                Content = "hak00r serversid chargé !",
+                Time = 5
+            })
+        else
+            OrionLib:MakeNotification({
+                Name = "Erreur",
+                Content = "Échec : " .. tostring(errorMsg),
+                Time = 6
+            })
+        end
+    end
+})
+
+------------------------------------------------
+-- 🌙 99 NUIT
+------------------------------------------------
+local NightTab=Window:MakeTab({Name="🌙 99 Nuit",Icon="rbxassetid://4483345998",PremiumOnly=false})
+NightTab:AddButton({Name="Vie Infinie",Callback=function()
+    local hum=LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid")
+    if hum then hum.MaxHealth=math.huge hum.Health=math.huge end
+end})
+NightTab:AddButton({Name="99 Nuit Script",Callback=function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua",true))()
+end})
+
+------------------------------------------------
+-- 🧱 F3X
+------------------------------------------------
+local F3XTab=Window:MakeTab({Name="🧱 F3X",Icon="rbxassetid://4483345998",PremiumOnly=false})
+F3XTab:AddButton({Name="F3X Violet Beast",Callback=function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Reposted-Bliss-ultimate-f3x-gui-v5-87781"))()
+end})
+
+------------------------------------------------
+-- 👥 TP PLAYER (FOLLOW + INVISIBLE)
+------------------------------------------------
+local TPTab=Window:MakeTab({Name="👥 TP Player",Icon="rbxassetid://4483345998",PremiumOnly=false})
+local FollowRunning=false; local FollowTime=5; local Offset=3
+TPTab:AddToggle({Name="Follow tous les joueurs",Default=false,Callback=function(v)
+    FollowRunning=v
+    if v then
+        task.spawn(function()
+            while FollowRunning do
+                for _,plr in pairs(Players:GetPlayers()) do
+                    if not FollowRunning then break end
+                    if plr~=LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") and plr.Character:FindFirstChild("Humanoid") then
+                        local startTime=tick()
+                        while tick()-startTime<FollowTime and FollowRunning do
+                            local myChar=LocalPlayer.Character
+                            local targetHRP=plr.Character.HumanoidRootPart
+                            if not myChar or not myChar:FindFirstChild("HumanoidRootPart") then break end
+                            local behind=targetHRP.Position-targetHRP.CFrame.LookVector*Offset
+                            myChar.HumanoidRootPart.CFrame=CFrame.lookAt(behind,targetHRP.Position)
+                            for _,part in pairs(myChar:GetDescendants()) do
+                                if part:IsA("BasePart") then part.Transparency=1 part.CanCollide=false
+                                elseif part:IsA("Decal") then part.Transparency=1 end
+                            end
+                            RunService.RenderStepped:Wait()
+                        end
+                    end
+                end
+            end
+        end)
+    end
+end})
+
+------------------------------------------------
+-- 💬 DISCORD
+------------------------------------------------
+local DiscordTab=Window:MakeTab({Name="💬 Discord",Icon="rbxassetid://9056951434",PremiumOnly=false})
+DiscordTab:AddButton({Name="📋 Copier le Discord",Callback=function()
+    if setclipboard then setclipboard("https://discord.gg/ZcnRJAbC8") end
+    OrionLib:MakeNotification({Name="hak00r",Content="Discord copié",Time=3})
+end})
+
+------------------------------------------------
+OrionLib:Init()
